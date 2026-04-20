@@ -16,718 +16,240 @@
       --accent: #e8c56d;
       --accent2: #6d9ee8;
       --accent3: #e86d9e;
+      --danger: #e8503a;
+      --danger-bg: rgba(232,80,58,0.08);
+      --danger-border: rgba(232,80,58,0.25);
       --text: #e8e8f0;
       --muted: #8888aa;
       --white: #ffffff;
     }
-
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
     html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'DM Sans', sans-serif;
-      font-weight: 400;
-      line-height: 1.7;
-      overflow-x: hidden;
-    }
+    body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; font-weight: 400; line-height: 1.7; overflow-x: hidden; }
 
     /* NAV */
-    nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      background: rgba(13,15,20,0.85);
-      backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border);
-      padding: 0 5vw;
-      height: 64px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .nav-logo {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--accent);
-      letter-spacing: -0.02em;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 2rem;
-      list-style: none;
-    }
-
-    .nav-links a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.875rem;
-      font-weight: 500;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      transition: color 0.2s;
-    }
-
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(13,15,20,0.85); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); padding: 0 5vw; height: 64px; display: flex; align-items: center; justify-content: space-between; }
+    .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 700; color: var(--accent); letter-spacing: -0.02em; text-decoration: none; }
+    .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.8rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; transition: color 0.2s; }
     .nav-links a:hover { color: var(--accent); }
 
     /* HERO */
-    .hero {
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 100px 5vw 80px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero::before {
-      content: '';
-      position: absolute;
-      width: 800px; height: 800px;
-      background: radial-gradient(circle, rgba(232,197,109,0.06) 0%, transparent 70%);
-      top: 50%; left: 50%;
-      transform: translate(-50%, -50%);
-      pointer-events: none;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4rem;
-      align-items: center;
-      max-width: 1200px;
-      width: 100%;
-    }
-
-    .hero-eyebrow {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.8rem;
-      color: var(--accent);
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      margin-bottom: 1.5rem;
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .hero-eyebrow::before {
-      display: none;
-    }
-
-    .hero h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(3rem, 5vw, 5rem);
-      font-weight: 900;
-      line-height: 1.05;
-      letter-spacing: -0.03em;
-      color: var(--white);
-      margin-bottom: 1.5rem;
-    }
-
-    .hero h1 span {
-      color: var(--accent);
-      display: block;
-    }
-
-    .hero-desc {
-      font-size: 1.1rem;
-      color: var(--muted);
-      max-width: 460px;
-      margin-bottom: 2.5rem;
-      line-height: 1.8;
-    }
-
-    .hero-cta {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.75rem 1.75rem;
-      border-radius: 4px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      font-family: 'DM Sans', sans-serif;
-      text-decoration: none;
-      transition: all 0.2s;
-      cursor: pointer;
-      border: none;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #0d0f14;
-    }
-
-    .btn-primary:hover {
-      background: #f0d080;
-      transform: translateY(-1px);
-      box-shadow: 0 8px 24px rgba(232,197,109,0.25);
-    }
-
-    .btn-outline {
-      background: transparent;
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .btn-outline:hover {
-      border-color: var(--muted);
-      color: var(--white);
-    }
+    .hero { min-height: 100vh; display: grid; place-items: center; padding: 100px 5vw 80px; position: relative; overflow: hidden; }
+    .hero::before { content: ''; position: absolute; width: 800px; height: 800px; background: radial-gradient(circle, rgba(232,197,109,0.06) 0%, transparent 70%); top: 50%; left: 50%; transform: translate(-50%, -50%); pointer-events: none; }
+    .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; max-width: 1200px; width: 100%; }
+    .hero-eyebrow { font-family: 'DM Mono', monospace; font-size: 0.8rem; color: var(--accent); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.75rem; }
+    .hero-eyebrow::before { display: none; }
+    .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(3rem, 5vw, 5rem); font-weight: 900; line-height: 1.05; letter-spacing: -0.03em; color: var(--white); margin-bottom: 1.5rem; }
+    .hero h1 span { color: var(--accent); display: block; }
+    .hero-desc { font-size: 1.1rem; color: var(--muted); max-width: 460px; margin-bottom: 2.5rem; line-height: 1.8; }
+    .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.75rem; border-radius: 4px; font-size: 0.9rem; font-weight: 600; font-family: 'DM Sans', sans-serif; text-decoration: none; transition: all 0.2s; cursor: pointer; border: none; }
+    .btn-primary { background: var(--accent); color: #0d0f14; }
+    .btn-primary:hover { background: #f0d080; transform: translateY(-1px); box-shadow: 0 8px 24px rgba(232,197,109,0.25); }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { border-color: var(--muted); color: var(--white); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-danger:hover { background: #f06050; transform: translateY(-1px); }
 
     /* HERO CARD */
-    .hero-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 2rem;
-      position: relative;
-    }
-
-    .hero-card::before {
-      content: '';
-      position: absolute;
-      inset: -1px;
-      border-radius: 13px;
-      background: linear-gradient(135deg, rgba(232,197,109,0.3), transparent 60%);
-      pointer-events: none;
-    }
-
-    .card-label {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.72rem;
-      letter-spacing: 0.1em;
-      color: var(--accent);
-      text-transform: uppercase;
-      margin-bottom: 1rem;
-    }
-
-    .stat-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .stat-box {
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1rem;
-    }
-
-    .stat-box .num {
-      font-family: 'Playfair Display', serif;
-      font-size: 2rem;
-      font-weight: 700;
-      color: var(--white);
-      line-height: 1;
-    }
-
-    .stat-box .label {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 0.25rem;
-    }
-
+    .hero-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 2rem; position: relative; }
+    .hero-card::before { content: ''; position: absolute; inset: -1px; border-radius: 13px; background: linear-gradient(135deg, rgba(232,197,109,0.3), transparent 60%); pointer-events: none; }
+    .card-label { font-family: 'DM Mono', monospace; font-size: 0.72rem; letter-spacing: 0.1em; color: var(--accent); text-transform: uppercase; margin-bottom: 1rem; }
+    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem; }
+    .stat-box { background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1rem; }
+    .stat-box .num { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--white); line-height: 1; }
+    .stat-box .label { font-size: 0.78rem; color: var(--muted); margin-top: 0.25rem; }
     .stat-box.accent .num { color: var(--accent); }
     .stat-box.accent2 .num { color: var(--accent2); }
     .stat-box.accent3 .num { color: var(--accent3); }
-
-    .deadline-bar {
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1rem 1.25rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
+    .stat-box.danger .num { color: var(--danger); }
+    .deadline-bar { background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.25rem; display: flex; justify-content: space-between; align-items: center; }
     .deadline-bar .dl-label { font-size: 0.85rem; color: var(--muted); }
     .deadline-bar .dl-date { font-family: 'DM Mono', monospace; font-size: 0.9rem; color: var(--accent); }
 
     /* SECTIONS */
-    section {
-      padding: 100px 5vw;
-    }
-
-    .section-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    .section-tag {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.75rem;
-      color: var(--accent2);
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      margin-bottom: 1rem;
-    }
-
-    h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(2rem, 3.5vw, 3rem);
-      font-weight: 700;
-      color: var(--white);
-      line-height: 1.15;
-      letter-spacing: -0.02em;
-      margin-bottom: 1.25rem;
-    }
-
-    .section-lead {
-      font-size: 1.05rem;
-      color: var(--muted);
-      max-width: 600px;
-      margin-bottom: 3.5rem;
-      line-height: 1.8;
-    }
-
-    /* DIVIDER */
-    .divider {
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--border), transparent);
-      margin: 0 5vw;
-    }
+    section { padding: 100px 5vw; }
+    .section-inner { max-width: 1200px; margin: 0 auto; }
+    .section-tag { font-family: 'DM Mono', monospace; font-size: 0.75rem; color: var(--accent2); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 1rem; }
+    h2 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 700; color: var(--white); line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 1.25rem; }
+    .section-lead { font-size: 1.05rem; color: var(--muted); max-width: 600px; margin-bottom: 3.5rem; line-height: 1.8; }
+    .divider { height: 1px; background: linear-gradient(90deg, transparent, var(--border), transparent); margin: 0 5vw; }
 
     /* ABOUT */
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 3rem;
-      align-items: start;
-    }
-
-    .about-text p {
-      color: var(--muted);
-      margin-bottom: 1.25rem;
-      line-height: 1.85;
-    }
-
-    .about-text p strong {
-      color: var(--text);
-      font-weight: 600;
-    }
-
-    .info-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.75rem;
-    }
-
-    .info-card h3 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.2rem;
-      color: var(--white);
-      margin-bottom: 1.25rem;
-    }
-
-    .info-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.75rem;
-      padding: 0.75rem 0;
-      border-bottom: 1px solid var(--border);
-    }
-
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+    .about-text p { color: var(--muted); margin-bottom: 1.25rem; line-height: 1.85; }
+    .about-text p strong { color: var(--text); font-weight: 600; }
+    .info-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.75rem; }
+    .info-card h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--white); margin-bottom: 1.25rem; }
+    .info-row { display: flex; align-items: flex-start; gap: 0.75rem; padding: 0.75rem 0; border-bottom: 1px solid var(--border); }
     .info-row:last-child { border-bottom: none; }
-
-    .info-dot {
-      width: 8px; height: 8px;
-      border-radius: 50%;
-      background: var(--accent);
-      margin-top: 0.55rem;
-      flex-shrink: 0;
-    }
-
+    .info-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); margin-top: 0.55rem; flex-shrink: 0; }
     .info-row span { font-size: 0.9rem; color: var(--muted); }
 
+    /* CRISIS BANNER */
+    .crisis-banner { background: var(--danger-bg); border: 1px solid var(--danger-border); border-radius: 12px; padding: 2rem 2.5rem; margin-bottom: 3rem; position: relative; overflow: hidden; }
+    .crisis-banner::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: var(--danger); }
+    .crisis-tag { font-family: 'DM Mono', monospace; font-size: 0.7rem; letter-spacing: 0.12em; color: var(--danger); text-transform: uppercase; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem; }
+    .crisis-tag::before { content: '⚠'; font-size: 0.85rem; }
+    .crisis-banner h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--white); margin-bottom: 0.75rem; }
+    .crisis-banner p { font-size: 0.92rem; color: var(--muted); line-height: 1.8; margin-bottom: 0.75rem; }
+    .crisis-banner p:last-child { margin-bottom: 0; }
+    .crisis-banner strong { color: var(--text); }
+    .crisis-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1.5rem; }
+    .crisis-box { background: rgba(13,15,20,0.6); border: 1px solid var(--danger-border); border-radius: 8px; padding: 1.25rem; }
+    .crisis-box h4 { font-size: 0.85rem; font-weight: 600; color: var(--danger); margin-bottom: 0.75rem; letter-spacing: 0.04em; text-transform: uppercase; font-family: 'DM Mono', monospace; }
+    .crisis-box ul { list-style: none; display: grid; gap: 0.4rem; }
+    .crisis-box ul li { font-size: 0.85rem; color: var(--muted); padding-left: 1rem; position: relative; line-height: 1.5; }
+    .crisis-box ul li::before { content: '→'; position: absolute; left: 0; color: var(--danger); }
+    .crisis-impact { display: flex; gap: 1rem; margin-top: 1.25rem; flex-wrap: wrap; }
+    .crisis-pill { font-family: 'DM Mono', monospace; font-size: 0.72rem; padding: 0.3rem 0.75rem; border-radius: 20px; border: 1px solid var(--danger-border); color: var(--danger); background: var(--danger-bg); }
+
     /* BENEFITS */
-    .benefits-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.5rem;
-    }
-
-    .benefit-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 2rem;
-      transition: border-color 0.2s, transform 0.2s;
-    }
-
-    .benefit-card:hover {
-      border-color: var(--accent);
-      transform: translateY(-4px);
-    }
-
-    .benefit-icon {
-      font-size: 2rem;
-      margin-bottom: 1rem;
-    }
-
-    .benefit-card h3 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.15rem;
-      color: var(--white);
-      margin-bottom: 0.75rem;
-    }
-
-    .benefit-card p {
-      font-size: 0.9rem;
-      color: var(--muted);
-      line-height: 1.7;
-    }
+    .benefits-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .benefit-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 2rem; transition: border-color 0.2s, transform 0.2s; }
+    .benefit-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+    .benefit-icon { font-size: 2rem; margin-bottom: 1rem; }
+    .benefit-card h3 { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: var(--white); margin-bottom: 0.75rem; }
+    .benefit-card p { font-size: 0.9rem; color: var(--muted); line-height: 1.7; }
 
     /* DELIVERABLES */
-    .deliverables-list {
-      display: grid;
-      gap: 1rem;
-    }
-
-    .deliverable-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1.25rem 1.5rem;
-      display: grid;
-      grid-template-columns: auto 1fr auto;
-      align-items: center;
-      gap: 1.25rem;
-      transition: border-color 0.2s;
-    }
-
+    .deliverables-list { display: grid; gap: 1rem; }
+    .deliverable-item { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem 1.5rem; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1.25rem; transition: border-color 0.2s; }
     .deliverable-item:hover { border-color: var(--accent2); }
+    .del-num { font-family: 'DM Mono', monospace; font-size: 0.75rem; color: var(--accent2); width: 2rem; text-align: center; }
+    .del-name { font-size: 0.95rem; color: var(--text); font-weight: 500; }
+    .del-desc { font-size: 0.8rem; color: var(--muted); margin-top: 0.2rem; }
+    .del-badge { font-family: 'DM Mono', monospace; font-size: 0.7rem; padding: 0.25rem 0.6rem; border-radius: 3px; background: rgba(109,158,232,0.12); color: var(--accent2); border: 1px solid rgba(109,158,232,0.25); white-space: nowrap; }
 
-    .del-num {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.75rem;
-      color: var(--accent2);
-      width: 2rem;
-      text-align: center;
-    }
-
-    .del-name {
-      font-size: 0.95rem;
-      color: var(--text);
-      font-weight: 500;
-    }
-
-    .del-desc {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-top: 0.2rem;
-    }
-
-    .del-badge {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.7rem;
-      padding: 0.25rem 0.6rem;
-      border-radius: 3px;
-      background: rgba(109,158,232,0.12);
-      color: var(--accent2);
-      border: 1px solid rgba(109,158,232,0.25);
-      white-space: nowrap;
-    }
-
-    /* MILESTONES */
-    .milestones-timeline {
-      position: relative;
-      padding-left: 2rem;
-    }
-
-    .milestones-timeline::before {
-      content: '';
-      position: absolute;
-      left: 0; top: 0; bottom: 0;
-      width: 1px;
-      background: linear-gradient(180deg, var(--accent), var(--accent2), var(--accent3));
-    }
-
-    .milestone-item {
-      position: relative;
-      padding: 0 0 2.5rem 2.5rem;
-    }
-
+    /* MILESTONES TIMELINE */
+    .milestones-timeline { position: relative; padding-left: 2rem; }
+    .milestones-timeline::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: linear-gradient(180deg, var(--accent), var(--accent2), var(--danger), var(--accent3)); }
+    .milestone-item { position: relative; padding: 0 0 2.5rem 2.5rem; }
     .milestone-item:last-child { padding-bottom: 0; }
-
-    .milestone-dot {
-      position: absolute;
-      left: -2rem;
-      top: 0.4rem;
-      width: 12px; height: 12px;
-      border-radius: 50%;
-      background: var(--accent);
-      border: 2px solid var(--bg);
-      transform: translateX(calc(-50% + 0.5px));
-    }
-
+    .milestone-dot { position: absolute; left: -2rem; top: 0.4rem; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); border: 2px solid var(--bg); transform: translateX(calc(-50% + 0.5px)); }
     .milestone-item.done .milestone-dot { background: var(--accent); }
+    .milestone-item.crisis .milestone-dot { background: var(--danger); box-shadow: 0 0 0 4px rgba(232,80,58,0.2); width: 14px; height: 14px; top: 0.3rem; }
     .milestone-item.current .milestone-dot { background: var(--accent2); box-shadow: 0 0 0 4px rgba(109,158,232,0.2); }
     .milestone-item.upcoming .milestone-dot { background: var(--surface2); border-color: var(--border); }
-
-    .milestone-date {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.75rem;
-      color: var(--accent);
-      letter-spacing: 0.08em;
-      margin-bottom: 0.25rem;
-    }
-
+    .milestone-date { font-family: 'DM Mono', monospace; font-size: 0.75rem; color: var(--accent); letter-spacing: 0.08em; margin-bottom: 0.25rem; }
     .milestone-item.current .milestone-date { color: var(--accent2); }
     .milestone-item.upcoming .milestone-date { color: var(--muted); }
-
-    .milestone-name {
-      font-size: 0.95rem;
-      color: var(--text);
-      font-weight: 500;
-    }
-
+    .milestone-item.crisis .milestone-date { color: var(--danger); }
+    .milestone-name { font-size: 0.95rem; color: var(--text); font-weight: 500; }
     .milestone-item.upcoming .milestone-name { color: var(--muted); }
-
-    .milestone-status {
-      display: inline-block;
-      font-size: 0.7rem;
-      padding: 0.15rem 0.5rem;
-      border-radius: 20px;
-      margin-left: 0.75rem;
-      font-family: 'DM Mono', monospace;
-    }
-
+    .milestone-item.crisis .milestone-name { color: var(--white); }
+    .milestone-note { font-size: 0.8rem; color: var(--muted); margin-top: 0.35rem; line-height: 1.5; }
+    .milestone-item.crisis .milestone-note { color: rgba(232,80,58,0.8); }
+    .milestone-status { display: inline-block; font-size: 0.7rem; padding: 0.15rem 0.5rem; border-radius: 20px; margin-left: 0.75rem; font-family: 'DM Mono', monospace; }
     .status-done { background: rgba(232,197,109,0.12); color: var(--accent); border: 1px solid rgba(232,197,109,0.2); }
     .status-current { background: rgba(109,158,232,0.12); color: var(--accent2); border: 1px solid rgba(109,158,232,0.2); }
     .status-upcoming { background: transparent; color: var(--muted); border: 1px solid var(--border); }
+    .status-crisis { background: rgba(232,80,58,0.12); color: var(--danger); border: 1px solid rgba(232,80,58,0.3); }
+    .status-resolved { background: rgba(109,232,109,0.1); color: #6de86d; border: 1px solid rgba(109,232,109,0.25); }
+    .milestone-crisis-box { background: var(--danger-bg); border: 1px solid var(--danger-border); border-radius: 6px; padding: 0.85rem 1rem; margin-top: 0.6rem; font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+    .milestone-crisis-box strong { color: var(--danger); }
 
-    /* TECH REQUIREMENTS */
-    .tech-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1rem;
-    }
-
-    .tech-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1.25rem;
-      display: flex;
-      gap: 1rem;
-      align-items: flex-start;
-    }
-
-    .tech-icon {
-      font-size: 1.4rem;
-      flex-shrink: 0;
-    }
-
-    .tech-item h4 {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--text);
-      margin-bottom: 0.35rem;
-    }
-
-    .tech-item p {
-      font-size: 0.82rem;
-      color: var(--muted);
-      line-height: 1.6;
-    }
+    /* TECH */
+    .tech-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+    .tech-item { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem; display: flex; gap: 1rem; align-items: flex-start; }
+    .tech-icon { font-size: 1.4rem; flex-shrink: 0; }
+    .tech-item h4 { font-size: 0.9rem; font-weight: 600; color: var(--text); margin-bottom: 0.35rem; }
+    .tech-item p { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
 
     /* FAQ */
-    .faq-list {
-      display: grid;
-      gap: 1px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-    }
-
-    .faq-item {
-      background: var(--surface);
-    }
-
-    .faq-question {
-      width: 100%;
-      text-align: left;
-      background: none;
-      border: none;
-      padding: 1.5rem;
-      color: var(--text);
-      font-size: 0.95rem;
-      font-weight: 500;
-      font-family: 'DM Sans', sans-serif;
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-      transition: background 0.15s;
-    }
-
+    .faq-list { display: grid; gap: 1px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .faq-item { background: var(--surface); }
+    .faq-question { width: 100%; text-align: left; background: none; border: none; padding: 1.5rem; color: var(--text); font-size: 0.95rem; font-weight: 500; font-family: 'DM Sans', sans-serif; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1rem; transition: background 0.15s; }
     .faq-question:hover { background: var(--surface2); }
-
     .faq-question.open { color: var(--accent); }
-
-    .faq-arrow {
-      font-size: 1rem;
-      transition: transform 0.25s;
-      color: var(--muted);
-      flex-shrink: 0;
-    }
-
+    .faq-arrow { font-size: 1rem; transition: transform 0.25s; color: var(--muted); flex-shrink: 0; }
     .faq-question.open .faq-arrow { transform: rotate(180deg); color: var(--accent); }
+    .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
+    .faq-answer.open { max-height: 500px; }
+    .faq-answer-inner { padding: 0 1.5rem 1.5rem; color: var(--muted); font-size: 0.9rem; line-height: 1.8; border-top: 1px solid var(--border); padding-top: 1rem; }
 
-    .faq-answer {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.3s ease;
-    }
-
-    .faq-answer.open { max-height: 400px; }
-
-    .faq-answer-inner {
-      padding: 0 1.5rem 1.5rem;
-      color: var(--muted);
-      font-size: 0.9rem;
-      line-height: 1.8;
-      border-top: 1px solid var(--border);
-      padding-top: 1rem;
-    }
-
-    /* STATUS SECTION */
-    .status-cards {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.5rem;
-      margin-bottom: 3rem;
-    }
-
-    .status-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.75rem;
-    }
-
+    /* STATUS */
+    .status-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-bottom: 3rem; }
+    .status-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.75rem; }
+    .status-card.alert { border-color: var(--danger-border); background: var(--danger-bg); }
     .status-card .phase { font-family: 'DM Mono', monospace; font-size: 0.72rem; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.5rem; }
     .status-card .title { font-size: 1rem; color: var(--text); font-weight: 600; margin-bottom: 1rem; }
     .progress-bar-wrap { height: 4px; background: var(--surface2); border-radius: 2px; overflow: hidden; }
-    .progress-bar { height: 100%; border-radius: 2px; transition: width 0.6s ease; }
+    .progress-bar { height: 100%; border-radius: 2px; }
     .progress-bar.gold { background: var(--accent); }
     .progress-bar.blue { background: var(--accent2); }
     .progress-bar.pink { background: var(--accent3); }
+    .progress-bar.red { background: var(--danger); }
     .progress-pct { font-family: 'DM Mono', monospace; font-size: 0.78rem; color: var(--muted); margin-top: 0.5rem; }
 
-    /* SCOPE CONSTRAINTS */
-    .constraints-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 2rem;
-    }
+    /* RISKS */
+    .risk-grid { display: grid; gap: 1rem; }
+    .risk-item { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem 1.5rem; display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 1.25rem; }
+    .risk-id { font-family: 'DM Mono', monospace; font-size: 0.75rem; color: var(--muted); width: 2.5rem; }
+    .risk-name { font-size: 0.92rem; color: var(--text); font-weight: 500; }
+    .risk-cat { font-size: 0.78rem; color: var(--muted); margin-top: 0.2rem; }
+    .risk-score { font-family: 'DM Mono', monospace; font-size: 1rem; font-weight: 700; min-width: 2rem; text-align: center; }
+    .risk-score.high { color: var(--danger); }
+    .risk-score.med { color: var(--accent); }
+    .risk-score.low { color: var(--accent2); }
+    .risk-badge { font-family: 'DM Mono', monospace; font-size: 0.68rem; padding: 0.2rem 0.5rem; border-radius: 3px; white-space: nowrap; }
+    .risk-badge.schedule { background: rgba(232,197,109,0.1); color: var(--accent); border: 1px solid rgba(232,197,109,0.2); }
+    .risk-badge.technical { background: rgba(109,158,232,0.1); color: var(--accent2); border: 1px solid rgba(109,158,232,0.2); }
+    .risk-badge.operational { background: rgba(232,109,158,0.1); color: var(--accent3); border: 1px solid rgba(232,109,158,0.2); }
+    .risk-item.triggered { border-color: var(--danger-border); background: var(--danger-bg); }
 
-    .constraint-block h3 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.1rem;
-      color: var(--white);
-      margin-bottom: 1rem;
-    }
+    /* TEAM */
+    .team-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; }
+    .team-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.5rem 1rem; text-align: center; }
+    .team-avatar { width: 48px; height: 48px; border-radius: 50%; background: var(--surface2); border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--accent); margin: 0 auto 1rem; }
+    .team-name { font-size: 0.88rem; color: var(--white); font-weight: 600; margin-bottom: 0.25rem; }
+    .team-role { font-size: 0.75rem; color: var(--muted); line-height: 1.4; }
 
-    .constraint-list {
-      list-style: none;
-      display: grid;
-      gap: 0.6rem;
-    }
+    /* CONSTRAINTS */
+    .constraints-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .constraint-block h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--white); margin-bottom: 1rem; }
+    .constraint-list { list-style: none; display: grid; gap: 0.6rem; }
+    .constraint-list li { font-size: 0.88rem; color: var(--muted); padding-left: 1rem; position: relative; line-height: 1.6; }
+    .constraint-list li::before { content: '→'; position: absolute; left: 0; color: var(--accent3); }
 
-    .constraint-list li {
-      font-size: 0.88rem;
-      color: var(--muted);
-      padding-left: 1rem;
-      position: relative;
-      line-height: 1.6;
-    }
-
-    .constraint-list li::before {
-      content: '•';
-      position: absolute;
-      left: 0;
-      color: var(--accent3);
-    }
-
-    /* TEAM / SPONSOR */
-    .sponsor-bar {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 2rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 2rem;
-    }
-
+    /* SPONSOR */
+    .sponsor-bar { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 2rem; display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
     .sponsor-bar h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--white); }
     .sponsor-bar p { font-size: 0.9rem; color: var(--muted); margin-top: 0.25rem; }
     .sponsor-name { font-family: 'DM Mono', monospace; font-size: 0.85rem; color: var(--accent); margin-top: 0.5rem; }
 
     /* FOOTER */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 3rem 5vw;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.85rem;
-    }
-
-    footer .footer-logo {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.4rem;
-      color: var(--accent);
-      margin-bottom: 0.75rem;
-    }
+    footer { border-top: 1px solid var(--border); padding: 3rem 5vw; text-align: center; color: var(--muted); font-size: 0.85rem; }
+    footer .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--accent); margin-bottom: 0.75rem; }
 
     /* ANIMATIONS */
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(24px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .fade-up {
-      animation: fadeUp 0.7s ease both;
-    }
-
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+    .fade-up { animation: fadeUp 0.7s ease both; }
     .fade-up-1 { animation-delay: 0.1s; }
     .fade-up-2 { animation-delay: 0.25s; }
     .fade-up-3 { animation-delay: 0.4s; }
-    .fade-up-4 { animation-delay: 0.55s; }
+
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.5; } }
+    .pulse { animation: pulse 2s ease-in-out infinite; }
 
     /* RESPONSIVE */
     @media (max-width: 900px) {
-      .hero-grid, .about-grid, .constraints-grid { grid-template-columns: 1fr; }
+      .hero-grid, .about-grid, .constraints-grid, .crisis-grid { grid-template-columns: 1fr; }
       .benefits-grid { grid-template-columns: 1fr; }
       .status-cards { grid-template-columns: 1fr; }
       .tech-grid { grid-template-columns: 1fr; }
+      .team-grid { grid-template-columns: repeat(2, 1fr); }
       .nav-links { display: none; }
       .sponsor-bar { flex-direction: column; align-items: flex-start; }
+      .risk-item { grid-template-columns: auto 1fr; }
+      .risk-score, .risk-badge { display: none; }
     }
-
     @media (max-width: 600px) {
       .stat-grid { grid-template-columns: 1fr 1fr; }
       .deliverable-item { grid-template-columns: auto 1fr; }
       .del-badge { display: none; }
+      .team-grid { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
 </head>
@@ -735,14 +257,16 @@
 
   <!-- NAV -->
   <nav>
-    <a href="#home" class="nav-logo" style="text-decoration:none;">Job App Tracker</a>
+    <a href="#home" class="nav-logo">Job App Tracker</a>
     <ul class="nav-links">
       <li><a href="#about">About</a></li>
       <li><a href="#benefits">Benefits</a></li>
       <li><a href="#deliverables">Deliverables</a></li>
       <li><a href="#milestones">Milestones</a></li>
       <li><a href="#status">Status</a></li>
+      <li><a href="#risks">Risks</a></li>
       <li><a href="#faq">FAQ</a></li>
+      <li><a href="#team">Team</a></li>
     </ul>
   </nav>
 
@@ -750,11 +274,9 @@
   <section class="hero" id="home">
     <div class="hero-grid">
       <div>
-        <div class="hero-eyebrow fade-up fade-up-1">MET CS 632/432 — Group 4</div>
+        <div class="hero-eyebrow fade-up fade-up-1">CS Project Management — Group 4</div>
         <h1 class="fade-up fade-up-2">Job Application <span>Tracker</span></h1>
-        <p class="hero-desc fade-up fade-up-2">
-          A centralized web app that helps job seekers track, update, and manage every application, "from first click to final offer" in one place.
-        </p>
+        <p class="hero-desc fade-up fade-up-2">A centralized web app that helps job seekers track, update, and manage every application — from first click to final offer — in one place.</p>
         <div class="hero-cta fade-up fade-up-3">
           <a href="#about" class="btn btn-primary">Explore Project</a>
           <a href="#milestones" class="btn btn-outline">View Milestones</a>
@@ -772,7 +294,7 @@
             <div class="label">Milestones</div>
           </div>
           <div class="stat-box">
-            <div class="num">Apr 4</div>
+            <div class="num">Apr 11</div>
             <div class="label">Go-Live Date</div>
           </div>
           <div class="stat-box accent3">
@@ -782,7 +304,7 @@
         </div>
         <div class="deadline-bar">
           <span class="dl-label">Final Acceptance & Sign-Off</span>
-          <span class="dl-date">April 4, 2026</span>
+          <span class="dl-date">April 11, 2026</span>
         </div>
       </div>
     </div>
@@ -793,55 +315,27 @@
   <!-- ABOUT -->
   <section id="about">
     <div class="section-inner">
-      <div class="section-tag">Overview</div>
+      <div class="section-tag">01 — Overview</div>
       <h2>What is this project about?</h2>
       <p class="section-lead">A purpose-built web application designed to bring order to the chaos of modern job searching.</p>
       <div class="about-grid">
         <div class="about-text">
-          <p>
-            <strong>The Problem:</strong> Job seekers today manage dozens, sometimes hundreds of applications scattered across spreadsheets, browser tabs, and sticky notes. There's no unified system. Deadlines get missed. Follow-ups are forgotten.
-          </p>
-          <p>
-            <strong>Our Solution:</strong> The Job Application Tracker is a web-based application that centralizes every application in one place. Users can add, edit, view, and delete job applications with key details including company name, role, link, date, status, and tags.
-          </p>
-          <p>
-            <strong>The Objective:</strong> Design, build, and deploy a fully functional Job Application Tracker web app by <strong>April 4th, 2026</strong>, within the approved project budget — ready for demo and course evaluation.
-          </p>
-          <p>
-            <strong>Project Sponsor:</strong> Formal sign-off by <strong>Campbell, Pamela</strong>. This is an academic project scoped for course evaluation, not long-term enterprise deployment.
-          </p>
+          <p><strong>The Problem:</strong> Job seekers today manage dozens, sometimes hundreds of applications scattered across spreadsheets, browser tabs, and sticky notes. There's no unified system. Deadlines get missed. Follow-ups are forgotten.</p>
+          <p><strong>Our Solution:</strong> The Job Application Tracker is a web-based application that centralizes every application in one place. Users can add, edit, view, and delete job applications with key details including company name, role, link, date, status, and tags.</p>
+          <p><strong>The Objective:</strong> Design, build, and deploy a fully functional Job Application Tracker web app by <strong>April 11th, 2026</strong>, within the approved project budget — ready for demo and course evaluation.</p>
+          <p><strong>Project Sponsor:</strong> Formal sign-off by <strong>Campbell, Pamela</strong>. This is an academic project scoped for course evaluation under MET CS 632, Boston University.</p>
         </div>
         <div>
           <div class="info-card">
             <h3>Scope at a Glance</h3>
-            <div class="info-row">
-              <div class="info-dot"></div>
-              <span>Web application, desktop browser compatible</span>
-            </div>
-            <div class="info-row">
-              <div class="info-dot"></div>
-              <span>Single-user system (no multi-user login)</span>
-            </div>
-            <div class="info-row">
-              <div class="info-dot"></div>
-              <span>Persistent data via local storage or database</span>
-            </div>
-            <div class="info-row">
-              <div class="info-dot"></div>
-              <span>CSV and JSON data import/export</span>
-            </div>
-            <div class="info-row">
-              <div class="info-dot"></div>
-              <span>Follow-up reminders with upcoming section</span>
-            </div>
-            <div class="info-row">
-              <div class="info-dot"></div>
-              <span>Search, filter, and sort by key fields</span>
-            </div>
-            <div class="info-row">
-              <div class="info-dot"></div>
-              <span>Deployed to a stable, publicly accessible URL</span>
-            </div>
+            <div class="info-row"><div class="info-dot"></div><span>Web application, desktop browser compatible</span></div>
+            <div class="info-row"><div class="info-dot"></div><span>Single-user system (no multi-user login)</span></div>
+            <div class="info-row"><div class="info-dot"></div><span>Persistent data via local storage or database</span></div>
+            <div class="info-row"><div class="info-dot"></div><span>CSV and JSON data import/export</span></div>
+            <div class="info-row"><div class="info-dot"></div><span>Follow-up reminders with upcoming section</span></div>
+            <div class="info-row"><div class="info-dot"></div><span>Search, filter, and sort by key fields</span></div>
+            <div class="info-row"><div class="info-dot"></div><span>Deployed to a stable, publicly accessible URL</span></div>
+            <div class="info-row"><div class="info-dot"></div><span>Budget: ~$20,000 estimated labor cost</span></div>
           </div>
         </div>
       </div>
@@ -853,19 +347,19 @@
   <!-- BENEFITS -->
   <section id="benefits">
     <div class="section-inner">
-      <div class="section-tag">Justification</div>
+      <div class="section-tag">02 — Justification</div>
       <h2>Business Advantages & Benefits</h2>
       <p class="section-lead">Who benefits from this project, and why does it matter?</p>
       <div class="benefits-grid">
         <div class="benefit-card">
           <div class="benefit-icon">🎯</div>
           <h3>For Job Seekers</h3>
-          <p>Eliminates the chaos of tracking applications across spreadsheets and emails. Users get a single source of truth for every role they've applied to reducing missed opportunities and forgotten follow-ups.</p>
+          <p>Eliminates the chaos of tracking applications across spreadsheets and emails. Users get a single source of truth for every role they've applied to, reducing missed opportunities and forgotten follow-ups.</p>
         </div>
         <div class="benefit-card">
           <div class="benefit-icon">⚡</div>
           <h3>Productivity Gains</h3>
-          <p>Status tracking, reminders, and search/filter capabilities cut down the time spent managing applications manually. Users can sort by date, status, company, and more staying organized at scale.</p>
+          <p>Status tracking, reminders, and search/filter capabilities cut down the time spent managing applications manually. Users can sort by date, status, company, and more — staying organized at scale.</p>
         </div>
         <div class="benefit-card">
           <div class="benefit-icon">📦</div>
@@ -896,64 +390,43 @@
   <!-- DELIVERABLES -->
   <section id="deliverables">
     <div class="section-inner">
-      <div class="section-tag">Deliverables</div>
+      <div class="section-tag">03 — Deliverables</div>
       <h2>Key Project Deliverables</h2>
       <p class="section-lead">Seven formal deliverables, each scoped and defined for successful course evaluation.</p>
       <div class="deliverables-list">
         <div class="deliverable-item">
           <div class="del-num">D1</div>
-          <div>
-            <div class="del-name">User Research & Feature Assessment Report</div>
-            <div class="del-desc">Potential users' desired features gathered through online surveys posted on social media</div>
-          </div>
+          <div><div class="del-name">User Research & Feature Assessment Report</div><div class="del-desc">Potential users' desired features gathered through online surveys posted on social media</div></div>
           <div class="del-badge">Research</div>
         </div>
         <div class="deliverable-item">
           <div class="del-num">D2</div>
-          <div>
-            <div class="del-name">Feature Requirements Document</div>
-            <div class="del-desc">Lists what features the app will include, based on the User Research Report</div>
-          </div>
+          <div><div class="del-name">Feature Requirements Document</div><div class="del-desc">Lists what features the app will include, based on the User Research Report</div></div>
           <div class="del-badge">Planning</div>
         </div>
         <div class="deliverable-item">
           <div class="del-num">D3</div>
-          <div>
-            <div class="del-name">UX/UI Design Specification Document</div>
-            <div class="del-desc">Specifies the app's interface design and user workflow</div>
-          </div>
+          <div><div class="del-name">UX/UI Design Specification Document</div><div class="del-desc">Specifies the app's interface design and user workflow</div></div>
           <div class="del-badge">Design</div>
         </div>
         <div class="deliverable-item">
           <div class="del-num">D4</div>
-          <div>
-            <div class="del-name">Deployed Job Application Tracker (MVP)</div>
-            <div class="del-desc">A working, web-based Job Application Tracker deployed to a stable URL and ready for evaluation</div>
-          </div>
+          <div><div class="del-name">Deployed Job Application Tracker (MVP)</div><div class="del-desc">A working, web-based Job Application Tracker deployed to a stable URL and ready for evaluation</div></div>
           <div class="del-badge">Product</div>
         </div>
         <div class="deliverable-item">
           <div class="del-num">D5</div>
-          <div>
-            <div class="del-name">Quality Assurance Testing Report</div>
-            <div class="del-desc">Detailed results of the final testing phase</div>
-          </div>
+          <div><div class="del-name">Quality Assurance Testing Report</div><div class="del-desc">Detailed results of the final testing phase — extended by 1 week due to R9 crisis</div></div>
           <div class="del-badge">QA</div>
         </div>
         <div class="deliverable-item">
           <div class="del-num">D6</div>
-          <div>
-            <div class="del-name">User Guides & Onboarding Documentation</div>
-            <div class="del-desc">User instructions and onboarding content including tutorials for how to use the app</div>
-          </div>
+          <div><div class="del-name">User Guides & Onboarding Documentation</div><div class="del-desc">User instructions and onboarding content including tutorials for how to use the app</div></div>
           <div class="del-badge">Docs</div>
         </div>
         <div class="deliverable-item">
           <div class="del-num">D7</div>
-          <div>
-            <div class="del-name">Final Project Report & Presentation</div>
-            <div class="del-desc">Summarizes all outcomes, decisions, knowledge gained, and future recommendations</div>
-          </div>
+          <div><div class="del-name">Final Project Report & Presentation</div><div class="del-desc">Summarizes all outcomes, decisions, knowledge gained, and future recommendations</div></div>
           <div class="del-badge">Closure</div>
         </div>
       </div>
@@ -965,9 +438,9 @@
   <!-- MILESTONES -->
   <section id="milestones">
     <div class="section-inner">
-      <div class="section-tag">Timeline</div>
+      <div class="section-tag">04 — Timeline</div>
       <h2>Project Milestones</h2>
-      <p class="section-lead">Eight key milestones from charter approval to final sign-off.</p>
+      <p class="section-lead">Eight milestones — the R9 Testing Gaps crisis caused a one-week shift across all remaining milestones. Final delivery date updated to April 11, 2026.</p>
       <div class="milestones-timeline">
 
         <div class="milestone-item done">
@@ -994,28 +467,41 @@
           <div class="milestone-name">MVP Development Completed <span class="milestone-status status-done">Complete</span></div>
         </div>
 
-        <div class="milestone-item done">
+        <div class="milestone-item crisis">
           <div class="milestone-dot"></div>
-          <div class="milestone-date">March 6, 2026</div>
-          <div class="milestone-name">Quality Assurance Report Completed <span class="milestone-status status-done">Complete</span></div>
+          <div class="milestone-date">March 6, 2026 — MISSED</div>
+          <div class="milestone-name">Quality Assurance Report <span class="milestone-status status-crisis pulse">⚠ Crisis Triggered</span></div>
+          <div class="milestone-crisis-box">
+            <strong>R9 — Testing Gaps triggered.</strong> Bugs found in job status tracking, reminder functionality, and import/export features. Original milestone missed. Contingency plan activated: extended testing phase by 1 week, deferred non-critical features. Additional cost: <strong>$4,000</strong> (40 hrs × $100/hr). All subsequent milestones pushed back by 1 week.
+          </div>
         </div>
 
         <div class="milestone-item current">
           <div class="milestone-dot"></div>
-          <div class="milestone-date">March 14, 2026</div>
-          <div class="milestone-name">Pilot Validation Approved <span class="milestone-status status-current">In Progress</span></div>
+          <div class="milestone-date">March 13, 2026 — Revised <span style="color:var(--muted);font-size:0.7rem;">(was Mar 6)</span></div>
+          <div class="milestone-name">Quality Assurance Report Completed <span class="milestone-status status-current">In Progress — Crisis Resolution</span></div>
+          <div class="milestone-note">Shifted +7 days due to R9 crisis. Critical bugs being resolved, system stability being restored.</div>
         </div>
 
         <div class="milestone-item upcoming">
           <div class="milestone-dot"></div>
-          <div class="milestone-date">March 21, 2026</div>
+          <div class="milestone-date">March 21, 2026 — Revised <span style="color:var(--muted);font-size:0.7rem;">(was Mar 14)</span></div>
+          <div class="milestone-name">Pilot Validation Approved <span class="milestone-status status-upcoming">Upcoming</span></div>
+          <div class="milestone-note">Pending successful QA resolution. Shifted +7 days.</div>
+        </div>
+
+        <div class="milestone-item upcoming">
+          <div class="milestone-dot"></div>
+          <div class="milestone-date">March 28, 2026 — Revised <span style="color:var(--muted);font-size:0.7rem;">(was Mar 21)</span></div>
           <div class="milestone-name">Documentation Package Completed <span class="milestone-status status-upcoming">Upcoming</span></div>
+          <div class="milestone-note">Shifted +7 days.</div>
         </div>
 
         <div class="milestone-item upcoming">
           <div class="milestone-dot"></div>
-          <div class="milestone-date">April 4, 2026</div>
+          <div class="milestone-date">April 11, 2026 — Revised <span style="color:var(--muted);font-size:0.7rem;">(was Apr 4)</span></div>
           <div class="milestone-name">Final Acceptance & Sign-Off <span class="milestone-status status-upcoming">Upcoming</span></div>
+          <div class="milestone-note">Go-live date shifted +7 days to April 11, 2026 due to the R9 crisis timeline impact.</div>
         </div>
 
       </div>
@@ -1027,9 +513,9 @@
   <!-- STATUS -->
   <section id="status">
     <div class="section-inner">
-      <div class="section-tag">Current Status</div>
+      <div class="section-tag">05 — Current Status</div>
       <h2>Project Status</h2>
-      <p class="section-lead">As of March 14, 2026 — currently in Pilot Validation phase.</p>
+      <p class="section-lead">As of March 13, 2026 — executing crisis contingency plan. QA phase extended by 1 week. All remaining milestones shifted by +7 days. New go-live: April 11, 2026.</p>
 
       <div class="status-cards">
         <div class="status-card">
@@ -1038,65 +524,130 @@
           <div class="progress-bar-wrap"><div class="progress-bar gold" style="width:100%"></div></div>
           <div class="progress-pct">100% — Complete</div>
         </div>
-        <div class="status-card">
-          <div class="phase">Phase 2</div>
+        <div class="status-card alert">
+          <div class="phase">Phase 2 — ⚠ Extended</div>
           <div class="title">Development & QA</div>
-          <div class="progress-bar-wrap"><div class="progress-bar gold" style="width:100%"></div></div>
-          <div class="progress-pct">100% — Complete</div>
+          <div class="progress-bar-wrap"><div class="progress-bar red" style="width:75%"></div></div>
+          <div class="progress-pct">75% — Crisis Resolution In Progress</div>
         </div>
         <div class="status-card">
           <div class="phase">Phase 3</div>
           <div class="title">Pilot & Documentation</div>
-          <div class="progress-bar-wrap"><div class="progress-bar blue" style="width:50%"></div></div>
-          <div class="progress-pct">50% — In Progress</div>
+          <div class="progress-bar-wrap"><div class="progress-bar blue" style="width:0%"></div></div>
+          <div class="progress-pct">0% — Pending QA Completion</div>
         </div>
       </div>
 
-      <!-- Tech Requirements -->
       <div class="section-tag" style="margin-top:1rem;">Technical Requirements</div>
       <div class="tech-grid" style="margin-top:1.5rem;">
         <div class="tech-item">
           <div class="tech-icon">🌐</div>
-          <div>
-            <h4>Web Application</h4>
-            <p>Runs in standard desktop browsers; no install required. Deployed to a stable, publicly accessible URL.</p>
-          </div>
+          <div><h4>Web Application</h4><p>Runs in standard desktop browsers; no install required. Deployed to a stable, publicly accessible URL.</p></div>
         </div>
         <div class="tech-item">
           <div class="tech-icon">💾</div>
-          <div>
-            <h4>Persistent Storage</h4>
-            <p>Data survives page refresh and browser closure via local storage or a backend database.</p>
-          </div>
+          <div><h4>Persistent Storage</h4><p>Data survives page refresh and browser closure via local storage or a backend database.</p></div>
         </div>
         <div class="tech-item">
           <div class="tech-icon">✏️</div>
-          <div>
-            <h4>Full CRUD Operations</h4>
-            <p>Add, view, edit, and delete applications. Each entry includes company, role, link, date, status, and tags.</p>
-          </div>
+          <div><h4>Full CRUD Operations</h4><p>Add, view, edit, and delete applications. Each entry includes company, role, link, date, status, and tags.</p></div>
         </div>
         <div class="tech-item">
           <div class="tech-icon">🔍</div>
-          <div>
-            <h4>Search, Filter & Sort</h4>
-            <p>Users can search and sort by company, role, status, date, or tags — instantly.</p>
-          </div>
+          <div><h4>Search, Filter & Sort</h4><p>Users can search and sort by company, role, status, date, or tags — instantly.</p></div>
         </div>
         <div class="tech-item">
           <div class="tech-icon">🔔</div>
-          <div>
-            <h4>Reminders System</h4>
-            <p>Set follow-up and deadline reminders displayed in a dedicated "upcoming" section.</p>
-          </div>
+          <div><h4>Reminders System</h4><p>Set follow-up and deadline reminders displayed in a dedicated "upcoming" section. <em style="color:var(--danger);font-size:0.78rem;">Bug found — fix in progress.</em></p></div>
         </div>
         <div class="tech-item">
           <div class="tech-icon">📤</div>
-          <div>
-            <h4>CSV / JSON Import-Export</h4>
-            <p>Download all data or upload from a file. Invalid files are rejected with a clear error message.</p>
-          </div>
+          <div><h4>CSV / JSON Import-Export</h4><p>Download all data or upload from a file. <em style="color:var(--danger);font-size:0.78rem;">Import/export bug found — fix in progress.</em></p></div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- RISKS -->
+  <section id="risks">
+    <div class="section-inner">
+      <div class="section-tag">06 — Risk Management</div>
+      <h2>Top 10 Project Risks</h2>
+      <p class="section-lead">Risks ranked by score (Probability × Impact). R9 has been triggered. Scores: High ≥ 6, Medium = 4, Low ≤ 3.</p>
+      <div class="risk-grid">
+
+        <div class="risk-item triggered">
+          <div class="risk-id">R9</div>
+          <div><div class="risk-name">Testing Gaps <span class="milestone-status status-crisis" style="margin-left:0.5rem;">⚠ TRIGGERED</span></div><div class="risk-cat">Technical Risk — Insufficient testing before key milestones</div></div>
+          <div class="risk-score high">4</div>
+          <div class="risk-badge technical">Technical</div>
+        </div>
+
+        <div class="risk-item">
+          <div class="risk-id">R1</div>
+          <div><div class="risk-name">Schedule Delay</div><div class="risk-cat">Schedule Risk — Development tasks may take longer than expected</div></div>
+          <div class="risk-score high">9</div>
+          <div class="risk-badge schedule">Schedule</div>
+        </div>
+
+        <div class="risk-item">
+          <div class="risk-id">R3</div>
+          <div><div class="risk-name">Data Loss</div><div class="risk-cat">Technical Risk — localStorage quota breach or database failure</div></div>
+          <div class="risk-score high">9</div>
+          <div class="risk-badge technical">Technical</div>
+        </div>
+
+        <div class="risk-item">
+          <div class="risk-id">R4</div>
+          <div><div class="risk-name">Deployment Failure</div><div class="risk-cat">Technical Risk — Free hosting may fail on demo/grading day</div></div>
+          <div class="risk-score high">9</div>
+          <div class="risk-badge technical">Technical</div>
+        </div>
+
+        <div class="risk-item">
+          <div class="risk-id">R10</div>
+          <div><div class="risk-name">Resource Constraint</div><div class="risk-cat">Operational Risk — Limited time due to academic workload</div></div>
+          <div class="risk-score high">6</div>
+          <div class="risk-badge operational">Operational</div>
+        </div>
+
+        <div class="risk-item">
+          <div class="risk-id">R5</div>
+          <div><div class="risk-name">Technical Complexity</div><div class="risk-cat">Technical Risk — Framework integration challenges during development</div></div>
+          <div class="risk-score high">6</div>
+          <div class="risk-badge technical">Technical</div>
+        </div>
+
+        <div class="risk-item">
+          <div class="risk-id">R2</div>
+          <div><div class="risk-name">Scope Creep</div><div class="risk-cat">Schedule Risk — Additional features requested beyond approved scope</div></div>
+          <div class="risk-score med">4</div>
+          <div class="risk-badge schedule">Schedule</div>
+        </div>
+
+        <div class="risk-item">
+          <div class="risk-id">R11</div>
+          <div><div class="risk-name">Stakeholder Misalignment</div><div class="risk-cat">Operational Risk — Expectations may not align with instructor</div></div>
+          <div class="risk-score med">4</div>
+          <div class="risk-badge operational">Operational</div>
+        </div>
+
+        <div class="risk-item">
+          <div class="risk-id">R6</div>
+          <div><div class="risk-name">Import/Export Data Corruption</div><div class="risk-cat">Technical Risk — Data corrupted during CSV/JSON operations</div></div>
+          <div class="risk-score low">3</div>
+          <div class="risk-badge technical">Technical</div>
+        </div>
+
+        <div class="risk-item">
+          <div class="risk-id">R7</div>
+          <div><div class="risk-name">Reminder Malfunction</div><div class="risk-cat">Technical Risk — Reminder notification feature may fail</div></div>
+          <div class="risk-score low">2</div>
+          <div class="risk-badge technical">Technical</div>
+        </div>
+
       </div>
     </div>
   </section>
@@ -1106,7 +657,7 @@
   <!-- SCOPE CONSTRAINTS -->
   <section id="scope">
     <div class="section-inner">
-      <div class="section-tag">Boundaries</div>
+      <div class="section-tag">07 — Boundaries</div>
       <h2>Scope, Assumptions & Exclusions</h2>
       <p class="section-lead">What's in, what's out, and what we're assuming — clearly defined upfront.</p>
       <div class="constraints-grid">
@@ -1116,11 +667,12 @@
             <li>Project scoped for academic/course evaluation only, not long-term production use</li>
             <li>Features follow the approved scope; changes handled via scope adjustment, not extra work</li>
             <li>Built using free, common web technologies appropriate for an academic project</li>
-            <li>Deployed on a free hosting platform sufficient for demo and grading</li>
+            <li>Deployed on a free hosting platform (GitHub Pages / Netlify) sufficient for demo and grading</li>
             <li>First version targets desktop browsers only, mobile not assumed</li>
             <li>Users enter correct information, the system won't verify external job links</li>
             <li>Import/export follows a defined CSV/JSON format; incorrect files may be rejected</li>
             <li>Security and privacy handled at a basic level appropriate for a course project</li>
+            <li>No infrastructure cost — all hosting on free-tier services</li>
           </ul>
         </div>
         <div class="constraint-block">
@@ -1132,7 +684,7 @@
             <li>Web only, no Android or iOS mobile apps</li>
             <li>No advanced analytics, AI features, job recommendations, or auto-matching</li>
             <li>All work must be submitted before the course deadline</li>
-            <li>Fixed project budget, no additional budget expected or available</li>
+            <li>Fixed project budget, no additional budget expected — except crisis contingency reserve</li>
           </ul>
         </div>
       </div>
@@ -1144,107 +696,89 @@
   <!-- FAQ -->
   <section id="faq">
     <div class="section-inner">
-      <div class="section-tag">FAQ</div>
+      <div class="section-tag">08 — FAQ</div>
       <h2>Frequently Asked Questions</h2>
       <p class="section-lead">What stakeholders need to know about this project.</p>
       <div class="faq-list">
 
         <div class="faq-item">
-          <button class="faq-question" onclick="toggleFAQ(this)">
-            Who is this application for?
-            <span class="faq-arrow">▾</span>
-          </button>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">
-              The Job Application Tracker is built for individual job seekers — students, recent graduates, or anyone actively applying to jobs. It is a single-user system, it does not support multiple accounts or team collaboration in this version.
-            </div>
-          </div>
+          <button class="faq-question" onclick="toggleFAQ(this)">What exactly happened during the crisis? <span class="faq-arrow">▾</span></button>
+          <div class="faq-answer"><div class="faq-answer-inner">During the testing phase, Risk R9 (Testing Gaps) was triggered. The team discovered bugs in the job status tracking, reminder functionality, and import/export features. These issues caused the QA milestone (originally March 6) to be missed. The team activated their contingency plan: extended the testing phase by 1 week, focused on critical bugs first, and deferred non-critical features. Additional cost: $4,000. All subsequent milestones shifted by +7 days. New go-live: April 11, 2026.</div></div>
         </div>
 
         <div class="faq-item">
-          <button class="faq-question" onclick="toggleFAQ(this)">
-            Will this app be available after the class ends?
-            <span class="faq-arrow">▾</span>
-          </button>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">
-              The scope of this project is limited to course evaluation. There is no plan for ongoing maintenance, hosting, or support after the project is submitted. Future development would require a new scope and resourcing.
-            </div>
-          </div>
+          <button class="faq-question" onclick="toggleFAQ(this)">How did the crisis affect the final deadline? <span class="faq-arrow">▾</span></button>
+          <div class="faq-answer"><div class="faq-answer-inner">All milestones after the QA milestone were pushed back by 1 week. The new final go-live and sign-off date is April 11, 2026 (originally April 4). The crisis was contained and did not cascade further.</div></div>
         </div>
 
         <div class="faq-item">
-          <button class="faq-question" onclick="toggleFAQ(this)">
-            Can I use this on my phone?
-            <span class="faq-arrow">▾</span>
-          </button>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">
-              The first version targets desktop applications only. Mobile browser support and native mobile apps (iOS/Android) are explicitly out of scope for this release.
-            </div>
-          </div>
+          <button class="faq-question" onclick="toggleFAQ(this)">Who is this application for? <span class="faq-arrow">▾</span></button>
+          <div class="faq-answer"><div class="faq-answer-inner">The Job Application Tracker is built for individual job seekers — students, recent graduates, or anyone actively applying to jobs. It is a single-user system and does not support multiple accounts or team collaboration in this version.</div></div>
         </div>
 
         <div class="faq-item">
-          <button class="faq-question" onclick="toggleFAQ(this)">
-            Does the app connect to LinkedIn, Indeed, or other job boards?
-            <span class="faq-arrow">▾</span>
-          </button>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">
-              No. The application does not integrate with any external systems — including job portals, email providers, calendar apps, or third-party services. All data is entered manually by the user.
-            </div>
-          </div>
+          <button class="faq-question" onclick="toggleFAQ(this)">Will this app be available after the class ends? <span class="faq-arrow">▾</span></button>
+          <div class="faq-answer"><div class="faq-answer-inner">The scope of this project is limited to course evaluation. There is no plan for ongoing maintenance, hosting, or support after the project is submitted. Future development would require a new scope and resourcing.</div></div>
         </div>
 
         <div class="faq-item">
-          <button class="faq-question" onclick="toggleFAQ(this)">
-            What happens to my data if I close the browser?
-            <span class="faq-arrow">▾</span>
-          </button>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">
-              Data will not be lost when the browser is closed or the page is refreshed. It is stored either via the browser's local storage or a backend database — so your applications persist between sessions.
-            </div>
-          </div>
+          <button class="faq-question" onclick="toggleFAQ(this)">Does the app connect to LinkedIn, Indeed, or other job boards? <span class="faq-arrow">▾</span></button>
+          <div class="faq-answer"><div class="faq-answer-inner">No. The application does not integrate with any external systems — including job portals, email providers, calendar apps, or third-party services. All data is entered manually by the user.</div></div>
         </div>
 
         <div class="faq-item">
-          <button class="faq-question" onclick="toggleFAQ(this)">
-            How can I back up or transfer my application data?
-            <span class="faq-arrow">▾</span>
-          </button>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">
-              You can export all your job application data as a CSV or JSON file at any time. You can also import data from a properly formatted CSV or JSON file. If the file format is incorrect, the app will show a clear error message.
-            </div>
-          </div>
+          <button class="faq-question" onclick="toggleFAQ(this)">What happens to my data if I close the browser? <span class="faq-arrow">▾</span></button>
+          <div class="faq-answer"><div class="faq-answer-inner">Data will not be lost when the browser is closed or the page is refreshed. It is stored either via the browser's local storage or a backend database — so your applications persist between sessions.</div></div>
         </div>
 
         <div class="faq-item">
-          <button class="faq-question" onclick="toggleFAQ(this)">
-            Who has sign-off authority on this project?
-            <span class="faq-arrow">▾</span>
-          </button>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">
-              The formal sponsor and sign-off authority is <strong>Campbell, Pamela</strong>. The project will be considered complete upon her final acceptance on or before April 4, 2026.
-            </div>
-          </div>
+          <button class="faq-question" onclick="toggleFAQ(this)">Who has sign-off authority on this project? <span class="faq-arrow">▾</span></button>
+          <div class="faq-answer"><div class="faq-answer-inner">The formal sponsor and sign-off authority is <strong>Campbell, Pamela</strong>. The project will be considered complete upon her final acceptance on or before April 11, 2026.</div></div>
         </div>
 
         <div class="faq-item">
-          <button class="faq-question" onclick="toggleFAQ(this)">
-            Where can I go with questions about the project?
-            <span class="faq-arrow">▾</span>
-          </button>
-          <div class="faq-answer">
-            <div class="faq-answer-inner">
-              For project-related questions, please reach out to the Group 4 project team through your course communication channels. The project site is maintained to keep stakeholders informed of current status and progress.
-            </div>
-          </div>
+          <button class="faq-question" onclick="toggleFAQ(this)">Where can I go with questions about the project? <span class="faq-arrow">▾</span></button>
+          <div class="faq-answer"><div class="faq-answer-inner">For project-related questions, please reach out to the Group 4 project team through your course communication channels. Source code: <a href="https://github.com/artisticdrake/CS632-PROJECT-SITE" style="color:var(--accent2);">github.com/artisticdrake/CS632-PROJECT-SITE</a></div></div>
         </div>
 
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- TEAM -->
+  <section id="team">
+    <div class="section-inner">
+      <div class="section-tag">09 — Team</div>
+      <h2>Project Team</h2>
+      <p class="section-lead">Group 4 — MET CS 632, Boston University Metropolitan College.</p>
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="team-avatar">SD</div>
+          <div class="team-name">Sapan Doshi</div>
+          <div class="team-role">Project Manager</div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">YC</div>
+          <div class="team-name">Yanire Caceres</div>
+          <div class="team-role">Business Analyst</div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">PP</div>
+          <div class="team-name">Preetham Prathipati</div>
+          <div class="team-role">UX/UI Designer & Frontend Developer</div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">BN</div>
+          <div class="team-name">Beibarys Nygyzbayev</div>
+          <div class="team-role">Backend Developer</div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">HR</div>
+          <div class="team-name">Hemanth Reddy</div>
+          <div class="team-role">Tester (QA)</div>
+        </div>
       </div>
     </div>
   </section>
@@ -1257,12 +791,12 @@
       <div class="sponsor-bar">
         <div>
           <h3>Project Sponsor & Sign-Off</h3>
-          <p>Formal acceptance authority for all deliverables and final deliverables</p>
-          <div class="sponsor-name">Campbell, Pamela — Professor</div>
+          <p>Formal acceptance authority for all deliverables and final delivery</p>
+          <div class="sponsor-name">Campbell, Pamela — Professor, MET CS 632</div>
         </div>
         <div style="text-align:right;">
           <div style="font-family:'DM Mono',monospace; font-size:0.78rem; color:var(--muted); margin-bottom:0.5rem;">Delivery date</div>
-          <div style="font-family:'Playfair Display',serif; font-size:1.8rem; color:var(--accent);">April 4, 2026</div>
+          <div style="font-family:'Playfair Display',serif; font-size:1.8rem; color:var(--accent);">April 11, 2026</div>
         </div>
       </div>
     </div>
@@ -1271,22 +805,18 @@
   <!-- FOOTER -->
   <footer>
     <div class="footer-logo">Job Application Tracker</div>
-    <p>Group 4 — CS Project Management Site &nbsp;·&nbsp; Boston University Metropolitan College</p>
-    <p style="margin-top:0.5rem;">MET CS 632 &nbsp;·&nbsp; Live: April 4, 2026</p>
+    <p>Group 4 — CS Project Management Site · Boston University Metropolitan College</p>
+    <p style="margin-top:0.5rem;">MET CS 632 · Sponsor: Campbell, Pamela · Go-Live: April 11, 2026</p>
+    <p style="margin-top:0.5rem;"><a href="https://artisticdrake.github.io/CS632-PROJECT-SITE" style="color:var(--accent2);text-decoration:none;">artisticdrake.github.io/CS632-PROJECT-SITE</a></p>
   </footer>
 
   <script>
     function toggleFAQ(btn) {
       const answer = btn.nextElementSibling;
       const isOpen = answer.classList.contains('open');
-      // Close all
       document.querySelectorAll('.faq-answer').forEach(a => a.classList.remove('open'));
       document.querySelectorAll('.faq-question').forEach(b => b.classList.remove('open'));
-      // Open clicked if it was closed
-      if (!isOpen) {
-        answer.classList.add('open');
-        btn.classList.add('open');
-      }
+      if (!isOpen) { answer.classList.add('open'); btn.classList.add('open'); }
     }
   </script>
 
